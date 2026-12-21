@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: Build, unit tests, offline triage eval, Testcontainers IT
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # The LLM evaluation (LlmTriageEvalIT) is skipped here: it needs RUN_LLM_EVAL=true and API credentials.
+      - name: Build and run all tests
+        run: chmod +x mvnw && ./mvnw -B -ntp verify
+      - name: Docker image builds
+        run: docker build -t helpdesk-ai .
