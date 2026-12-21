@@ -1,5 +1,7 @@
 # helpdesk-ai
 
+[![CI](https://github.com/TodosievNikolay/helpdesk-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/TodosievNikolay/helpdesk-ai/actions/workflows/ci.yml)
+
 An IT helpdesk REST API where every new ticket is triaged automatically: category, priority and a one-line
 summary are proposed by **Claude** (official Anthropic Java SDK), validated, and checked by deterministic
 guardrails. When the model is unavailable or unsure, the system degrades to keyword rules and sends the ticket to a human.
